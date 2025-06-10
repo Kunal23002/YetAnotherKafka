@@ -97,15 +97,6 @@ python producer.py
 - Real-time message delivery
 - Simple acknowledgment system
 
-## Limitations
-
-This is a simplified implementation and lacks many features of Apache Kafka:
-- No message partitioning
-- No message compression
-- Limited error handling
-- No message retention policies
-- No security features
-
 ## Learning Resources
 
 - [Apache Kafka Documentation](https://kafka.apache.org/documentation/)
