@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YetAnotherKafka Dashboard</title>
+    <link rel="stylesheet" href="/static/css/dashboard.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 YetAnotherKafka Dashboard</h1>
+            <p class="subtitle">Distributed Message Streaming Platform</p>
+        </header>
+
+        <!-- Stats Overview -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value" id="total-containers">0</div>
+                <div class="stat-label">Total Containers</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="producers-count">0</div>
+                <div class="stat-label">Producers</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="consumers-count">0</div>
+                <div class="stat-label">Consumers</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="topics-count">0</div>
+                <div class="stat-label">Topics</div>
+            </div>
+        </div>
+
+        <!-- Create Container Section -->
+        <div class="panel">
+            <h2>Create New Container</h2>
+            <div class="create-forms">
+                <div class="form-section">
+                    <h3>Producer</h3>
+                    <input type="text" id="producer-topic" placeholder="Topic name" />
+                    <button onclick="createProducer()" class="btn-create">Create Producer</button>
+                </div>
+                <div class="form-section">
+                    <h3>Consumer</h3>
+                    <input type="text" id="consumer-topic" placeholder="Topic name" />
+                    <input type="text" id="consumer-id" placeholder="Consumer ID (optional)" />
+                    <label>
+                        <input type="checkbox" id="from-beginning" />
+                        From beginning
+                    </label>
+                    <button onclick="createConsumer()" class="btn-create">Create Consumer</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Topics Section -->
+        <div class="panel">
+            <h2>Topics</h2>
+            <div id="topics-list" class="topics-list">
+                <p class="empty-state">No topics yet</p>
+            </div>
+        </div>
+
+        <!-- Active Containers Section -->
+        <div class="panel">
+            <h2>Active Containers</h2>
+            <div id="containers-list" class="containers-list">
+                <p class="empty-state">No active containers</p>
+            </div>
+        </div>
+
+        <!-- Connection Status -->
+        <div class="connection-status" id="connection-status">
+            <span class="status-dot"></span>
+            <span id="status-text">Connecting...</span>
+        </div>
+    </div>
+
+    <script src="/static/js/dashboard.js"></script>
+</body>
+</html>

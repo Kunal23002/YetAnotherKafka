@@ -64,7 +64,7 @@ while True:
     cmd = br.recv(1024).decode()
     if cmd == "ldr":
         print("ldr")
-        send = "ldr"
+        send = "ldr" # this must be repeated every 2 seconds...  assume there is a infinite loop that runs every one second and keeps pinging zookeeper ldr.
         Thread(target = broker).start()
         # break
     sleep(1)

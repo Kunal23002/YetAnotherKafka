@@ -1,0 +1,107 @@
+version: '3.8'
+
+services:
+  # Zookeeper for cluster coordination
+  zookeeper:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.zookeeper
+    container_name: yak_zookeeper
+    networks:
+      - yak_network
+    ports:
+      - "6969:6969"
+    restart: unless-stopped
+
+  # Broker 1 (Leader by default - lowest ID)
+  broker-1:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.broker
+    container_name: yak_broker_1
+    environment:
+      - BROKER_ID=0
+      - ZOOKEEPER_HOST=zookeeper
+      - DATA_DIR=/data
+    depends_on:
+      - zookeeper
+    networks:
+      - yak_network
+    ports:
+      - "4200:4200"
+    volumes:
+      - broker1_data:/data
+    restart: unless-stopped
+
+  # Broker 2
+  broker-2:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.broker
+    container_name: yak_broker_2
+    environment:
+      - BROKER_ID=1
+      - ZOOKEEPER_HOST=zookeeper
+      - DATA_DIR=/data
+    depends_on:
+      - zookeeper
+    networks:
+      - yak_network
+    ports:
+      - "4201:4201"
+    volumes:
+      - broker2_data:/data
+    restart: unless-stopped
+
+  # Broker 3
+  broker-3:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.broker
+    container_name: yak_broker_3
+    environment:
+      - BROKER_ID=2
+      - ZOOKEEPER_HOST=zookeeper
+      - DATA_DIR=/data
+    depends_on:
+      - zookeeper
+    networks:
+      - yak_network
+    ports:
+      - "4202:4202"
+    volumes:
+      - broker3_data:/data
+    restart: unless-stopped
+
+  # Orchestrator (API + UI Dashboard)
+  orchestrator:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.orchestrator
+    container_name: yak_orchestrator
+    ports:
+      - "8000:8000"  # REST API
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock  # Docker socket for container management
+    networks:
+      - yak_network
+    depends_on:
+      - broker-1
+      - broker-2
+      - broker-3
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1
+
+networks:
+  yak_network:
+    driver: bridge
+    name: yak_network
+
+volumes:
+  broker1_data:
+    name: yak_broker1_data
+  broker2_data:
+    name: yak_broker2_data
+  broker3_data:
+    name: yak_broker3_data

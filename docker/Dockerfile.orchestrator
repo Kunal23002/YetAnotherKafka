@@ -1,0 +1,25 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Install Docker CLI
+RUN apt-get update && \
+    apt-get install -y docker.io && \
+    rm -rf /var/lib/apt/lists/*
+
+# Install dependencies
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy source code
+COPY src/ ./src/
+COPY config.yaml .
+
+# Set Python path
+ENV PYTHONPATH=/app
+
+# Expose API and UI ports
+EXPOSE 8000 8080
+
+# Run orchestrator API
+CMD ["uvicorn", "src.orchestrator.api:app", "--host", "0.0.0.0", "--port", "8000"]

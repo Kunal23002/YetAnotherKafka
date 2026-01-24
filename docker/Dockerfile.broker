@@ -1,0 +1,23 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Install dependencies
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy source code
+COPY src/ ./src/
+COPY config.yaml .
+
+# Create data directories
+RUN mkdir -p /data/topics /data/offsets
+
+# Set Python path
+ENV PYTHONPATH=/app
+
+# Expose broker port (will be overridden by broker ID)
+EXPOSE 4200-4202
+
+# Run broker
+CMD ["python", "-m", "src.broker.broker_server"]

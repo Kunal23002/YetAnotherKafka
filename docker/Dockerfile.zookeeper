@@ -1,0 +1,20 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Install dependencies
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy source code
+COPY src/ ./src/
+COPY config.yaml .
+
+# Set Python path
+ENV PYTHONPATH=/app
+
+# Expose Zookeeper port
+EXPOSE 6969
+
+# Run Zookeeper
+CMD ["python", "-m", "src.zookeeper.zookeeper_server"]

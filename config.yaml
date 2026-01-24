@@ -1,0 +1,48 @@
+# YetAnotherKafka Configuration
+
+cluster:
+  name: yak-cluster
+  brokers:
+    count: 3
+    replication_factor: 2
+    base_port: 4200
+  
+zookeeper:
+  host: zookeeper
+  port: 6969
+  heartbeat_interval: 2
+  election_timeout: 5
+
+topics:
+  default_partitions: 3
+  replication_factor: 2
+  retention_hours: 168  # 7 days
+  auto_create: true
+
+storage:
+  data_dir: /data/topics
+  offset_dir: /data/offsets
+  flush_interval: 1  # seconds
+
+producer:
+  batch_size: 100
+  linger_ms: 10
+  compression: none  # none, gzip, snappy
+  ack_timeout: 5
+
+consumer:
+  auto_commit: true
+  auto_commit_interval: 5
+  fetch_min_bytes: 1
+  fetch_max_wait_ms: 500
+
+orchestrator:
+  api_host: 0.0.0.0
+  api_port: 8000
+  ui_port: 8080
+  container_network: yak_network
+  docker_socket: /var/run/docker.sock
+
+logging:
+  level: INFO
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
