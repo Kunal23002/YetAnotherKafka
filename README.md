@@ -403,27 +403,6 @@ MIT License - See LICENSE file for details
 
 ---
 
-## 🙏 Credits
-
-- **Original Project**: PES University Big Data Course (2022)
-- **v2.0 Rewrite**: Complete modernization with async, clustering, and containers
-
----
-
-## 🚦 Status
-
-**Current Version**: 2.0.0  
-**Status**: ✅ Fully functional for development and learning  
-**Production Ready**: ⚠️ Not recommended (no auth, TLS, or comprehensive tests)
-
----
-
-## 📞 Support
-
-- **Issues**: [GitHub Issues](https://github.com/yourusername/YetAnotherKafka/issues)
-- **Documentation**: See [IMPLEMENTATION.md](IMPLEMENTATION.md)
-- **Questions**: Open a discussion or issue
-
 ---
 
 **Built with ❤️ to learn distributed systems**
